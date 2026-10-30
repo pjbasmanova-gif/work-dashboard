@@ -1,0 +1,7 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+# pydantic не пиним: aiogram 3.15 требует <2.10, fastapi подтянет совместимую
+aiogram==3.15.0
+APScheduler==3.11.0
+httpx==0.28.1
+python-dotenv==1.0.1

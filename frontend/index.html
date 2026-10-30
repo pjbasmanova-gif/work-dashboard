@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Рабочий стол</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Spline+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__mark">✦</span>
+      <div>
+        <h1 class="brand__title">Рабочий стол</h1>
+        <p class="brand__date" id="todayLabel">—</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab is-active" data-view="today">Сегодня</button>
+      <button class="tab" data-view="week">Неделя</button>
+      <button class="tab" data-view="clients">Клиенты</button>
+    </nav>
+  </header>
+
+  <!-- Активный таймер -->
+  <div class="timerbar" id="timerbar" hidden>
+    <span class="timerbar__dot"></span>
+    <span class="timerbar__label" id="timerLabel">—</span>
+    <span class="timerbar__clock" id="timerClock">00:00:00</span>
+    <button class="timerbar__stop" id="timerStop">Стоп</button>
+  </div>
+
+  <main class="stage" id="stage">
+    <p class="loading">Загрузка…</p>
+  </main>
+
+  <!-- Шаблон диалога добавления (скрытый) -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet__card">
+      <h3 class="sheet__title" id="sheetTitle">Новая задача</h3>
+      <form id="taskForm" class="form">
+        <label class="field">
+          <span>Что нужно сделать</span>
+          <div class="field__voice">
+            <input type="text" id="f_title" autocomplete="off" placeholder="Например: сверстать главную" required />
+            <button type="button" class="micbtn" id="micBtn" title="Голосовой ввод">🎙</button>
+          </div>
+        </label>
+        <div class="form__row">
+          <label class="field">
+            <span>Клиент</span>
+            <select id="f_client"></select>
+          </label>
+          <label class="field">
+            <span>День</span>
+            <input type="date" id="f_date" />
+          </label>
+        </div>
+        <div class="form__row">
+          <label class="field">
+            <span>Дедлайн (время)</span>
+            <input type="time" id="f_deadline" />
+          </label>
+          <label class="field">
+            <span>Повтор</span>
+            <select id="f_repeat">
+              <option value="none">Без повтора</option>
+              <option value="daily">Каждый день</option>
+              <option value="weekdays">По будням</option>
+              <option value="weekly">Каждую неделю</option>
+            </select>
+          </label>
+        </div>
+        <div class="form__actions">
+          <button type="button" class="btn btn--ghost" id="sheetCancel">Отмена</button>
+          <button type="submit" class="btn btn--solid">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <button class="fab" id="fab" title="Добавить задачу">+</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
